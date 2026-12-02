@@ -20,7 +20,7 @@ COPY --from=base /usr/share/postgresql/${PG_MAJOR}/extension/* /usr/pgsql-${PG_M
 
 USER root
 
-ARG TIMESCALEDB_VERSION=2.27.1
+ARG TIMESCALEDB_VERSION=2.32.2
 # https://github.com/CrunchyData/postgres-operator/issues/2692#issuecomment-1687095661
 RUN curl -sSL -o /etc/yum.repos.d/timescale_timescaledb.repo "https://packagecloud.io/install/repositories/timescale/timescaledb/config_file.repo?os=el&dist=9" && \
     microdnf install -y timescaledb-2-loader-postgresql-${PG_MAJOR}-${TIMESCALEDB_VERSION} && \
