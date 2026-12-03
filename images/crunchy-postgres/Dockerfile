@@ -4,11 +4,11 @@ ARG VERSION
 FROM mcr.microsoft.com/devcontainers/base:${DEV_CONTAINER_VERSION} AS base
 
 # Don't forget to run the update command on postgresql server
-# https://immich.app/docs/administration/postgres-standalone#updating-vectorchord
-ARG VCHORD_VERSION=1.1.1
+# https://vchord.pgsty.com/docs/vchord/
+ARG VCHORD_VERSION=1.5.0
 ARG PG_MAJOR
 
-RUN curl -o vchord.deb -fsSL https://github.com/tensorchord/VectorChord/releases/download/${VCHORD_VERSION}/postgresql-${PG_MAJOR}-vchord_${VCHORD_VERSION}-1_amd64.deb && \
+RUN curl -o vchord.deb -fsSL https://github.com/pgsty/vchord/releases/download/${VCHORD_VERSION}/postgresql-${PG_MAJOR}-vchord_${VCHORD_VERSION}-1_amd64.deb && \
     dpkg --force-all -i vchord.deb && rm -f vchord.deb
 
 FROM registry.developers.crunchydata.com/crunchydata/crunchy-postgres:${VERSION}
