@@ -30,6 +30,14 @@
             "enabled": true
         },
         {
+            "matchPackageNames": [
+                "anomalyco/opencode"
+            ],
+            "automerge": true,
+            "automergeType": "pr",
+            "automergeStrategy": "squash"
+        },
+        {
             "automerge": true,
             "automergeType": "pr",
             "automergeStrategy": "squash",
