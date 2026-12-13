@@ -12,7 +12,6 @@ group "default" {
     "dev-container",
     "dev-container-kubernetes",
     "dev-container-kubernetes-ansible",
-    "litellm",
     "nextcloud",
     "opencode"
   ]
@@ -94,19 +93,6 @@ target "dev-container-kubernetes-ansible" {
     dev-container-kubernetes = "target:dev-container-kubernetes"
   }
   tags = tags("dev-container-kubernetes-ansible", DEV_CONTAINER_VERSION)
-}
-
-variable "LITELLM_VERSION" {
-  default = "v1.83.14-stable"
-}
-target "litellm" {
-  inherits = ["common"]
-  context = "images/litellm"
-  dockerfile = "Dockerfile"
-  tags = tags("litellm", LITELLM_VERSION)
-  args = {
-    VERSION = LITELLM_VERSION
-  }
 }
 
 # renovate: datasource=docker depName=nextcloud
