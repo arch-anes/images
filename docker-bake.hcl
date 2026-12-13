@@ -14,8 +14,7 @@ group "default" {
     "dev-container-kubernetes-ansible",
     "litellm",
     "nextcloud",
-    "opencode",
-    "zfs-exporter"
+    "opencode"
   ]
 }
 
@@ -30,20 +29,6 @@ function "tags" {
     "${REGISTRY}/${USER}/${name}:latest",
     "${REGISTRY}/${USER}/${name}:${version}"
   ])
-}
-
-# renovate: datasource=github-releases depName=pdf/zfs_exporter
-variable "ZFS_EXPORTER_VERSION" {
-  default = "2.5.2"
-}
-target "zfs-exporter" {
-  inherits = ["common"]
-  context = "images/zfs-exporter"
-  dockerfile = "Dockerfile"
-  tags = tags("zfs-exporter", ZFS_EXPORTER_VERSION)
-  args = {
-    VERSION = ZFS_EXPORTER_VERSION
-  }
 }
 
 # renovate: datasource=docker depName=registry.developers.crunchydata.com/crunchydata/crunchy-postgres versioning=regex:^ubi9-(?<major>17)\.(?<minor>\d+)-(?<patch>\d+)$
