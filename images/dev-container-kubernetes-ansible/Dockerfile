@@ -10,8 +10,10 @@ RUN sudo apt-get update && sudo apt-get install -y python3-check-jsonschema pyth
 
 RUN sudo usermod -G libvirt -a vscode
 
-RUN sudo $(which pipx) install --global --include-deps ansible && \
+RUN sudo $(which pipx) install --global --include-deps "ansible<16" && \
     sudo $(which pipx) inject --global --include-deps --force ansible \
     uv jmespath netaddr boto3 ansible-lint "molecule-plugins[vagrant,docker]"
+
+RUN sudo $(which pipx) runpip --global ansible install mitogen
 
 RUN vagrant plugin install vagrant-libvirt
