@@ -111,7 +111,7 @@ target "nextcloud" {
 
 # renovate: datasource=github-releases depName=anomalyco/opencode
 variable "OPENCODE_VERSION" {
-  default = "2.5.1"
+  default = "2.6.3"
 }
 target "opencode" {
   inherits = ["common"]
